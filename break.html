@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>休息一下</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .title {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .subtitle {
+    font-size: 20px;
+    color: #aaa;
+    margin-bottom: 48px;
+  }
+  .countdown {
+    font-size: 200px;
+    font-weight: 200;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #4da3ff;
+  }
+  .unit {
+    font-size: 28px;
+    color: #888;
+    margin-top: 12px;
+    margin-bottom: 56px;
+  }
+  .progress-wrap {
+    width: 420px;
+    max-width: 70vw;
+    height: 8px;
+    background: #222;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #4da3ff;
+    border-radius: 4px;
+    transition: width 1s linear;
+  }
+  .skip-btn {
+    font-size: 18px;
+    color: #ccc;
+    background: transparent;
+    border: 1px solid #555;
+    border-radius: 999px;
+    padding: 12px 40px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .skip-btn:hover {
+    color: #fff;
+    border-color: #999;
+  }
+  .skip-btn:active {
+    background: #222;
+  }
+</style>
+</head>
+<body>
+  <div class="title">闭眼休息一下</div>
+  <div class="subtitle">放下手机，闭上眼睛，活动一下脖子</div>
+  <div class="countdown" id="countdown">30</div>
+  <div class="unit">秒后自动结束</div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+  <button class="skip-btn" id="skip">跳过</button>
+<script>
+  (function () {
+    var remaining = 30;
+    var total = 30;
+    var timer = null;
+    var countdownEl = document.getElementById('countdown');
+    var progressEl = document.getElementById('progress');
+
+    function render() {
+      countdownEl.textContent = remaining;
+      progressEl.style.width = ((total - remaining) / total * 100) + '%';
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start(seconds) {
+      stop();
+      total = seconds;
+      remaining = seconds;
+      render();
+      timer = setInterval(function () {
+        remaining -= 1;
+        if (remaining <= 0) {
+          remaining = 0;
+          render();
+          stop();
+          window.eyeRest.breakFinished();
+          return;
+        }
+        render();
+      }, 1000);
+    }
+
+    document.getElementById('skip').addEventListener('click', function () {
+      stop();
+      window.eyeRest.skipBreak();
+    });
+
+    if (window.eyeRest && window.eyeRest.onBreakStart) {
+      window.eyeRest.onBreakStart(start);
+    }
+  })();
+</script>
+</body>
+</html>
