@@ -22,9 +22,9 @@ function check(name, fn) {
 }
 
 // 常量
-check('每 30 分钟休息一次', () => assert.strictEqual(BREAK_INTERVAL_MS, 30 * 60 * 1000));
+check('每 20 分钟休息一次', () => assert.strictEqual(BREAK_INTERVAL_MS, 20 * 60 * 1000));
 check('休息前 30 秒提醒', () => assert.strictEqual(NOTIFY_BEFORE_MS, 30 * 1000));
-check('每次休息 30 秒', () => assert.strictEqual(BREAK_DURATION_MS, 30 * 1000));
+check('每次休息 20 秒', () => assert.strictEqual(BREAK_DURATION_MS, 20 * 1000));
 check('暂停 1 小时', () => assert.strictEqual(PAUSE_MS, 60 * 60 * 1000));
 
 // 倒计时格式化
@@ -37,9 +37,9 @@ check('formatRemaining: 负数按 0 算', () => assert.strictEqual(formatRemaini
 check('formatRemaining: 不足 1 秒按 1 秒算（向上取整）', () => assert.strictEqual(formatRemaining(500), '00:01'));
 
 // 下一次休息时间
-check('computeNextBreak: 现在 + 30 分钟', () => {
+check('computeNextBreak: 现在 + 20 分钟', () => {
   const now = 1700000000000;
-  assert.strictEqual(computeNextBreak(now, BREAK_INTERVAL_MS), now + 30 * 60 * 1000);
+  assert.strictEqual(computeNextBreak(now, BREAK_INTERVAL_MS), now + 20 * 60 * 1000);
 });
 
 // 提醒时机

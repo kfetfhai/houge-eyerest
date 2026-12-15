@@ -1,5 +1,5 @@
 // 猴哥护眼 - macOS 菜单栏护眼提醒
-// 每 30 分钟全屏休息 30 秒，休息前 30 秒提醒，开始和结束都响铃。
+// 每 20 分钟全屏休息 20 秒，休息前 30 秒提醒，开始和结束都响铃。
 // 不联网，无统计，无自动更新。
 'use strict';
 
@@ -257,7 +257,7 @@ app.whenReady().then(() => {
   app.setLoginItemSettings({ openAtLogin: true });
 
   tray = new Tray(makeTrayIcon());
-  tray.setToolTip('猴哥护眼：每 30 分钟休息 30 秒');
+  tray.setToolTip('猴哥护眼：每 20 分钟休息 20 秒');
   buildTrayMenu();
   updateTrayTitle();
   tray.on('click', () => {
